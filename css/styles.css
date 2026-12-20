@@ -128,3 +128,65 @@ a:focus-visible, button:focus-visible { outline-color: var(--gold); }
 @media (max-width: 360px) {
   .hero-socials { gap: 8px; font-size: 14px; }
 }
+
+/* Motion is opt-in through JS. The original CSS illustration is the fallback. */
+.hero-art canvas { display:none; position:absolute; left:53%; top:50%; transform:translate(-50%,-50%); width:580px; height:580px; pointer-events:none; z-index:1; }
+.hero-art.orbital canvas { display:block; }
+.orbital .orb-small,.hero-art.orbital::before,.hero-art.orbital::after { display:none; }
+.orbital .orb-main { background:none; outline:none; box-shadow:0 0 92px #91224765; }
+.orbital .orb-main::after { display:none; }
+.orbital .art-coordinate,.orbital .art-caption { z-index:2; }
+.motion-toggle {
+  width:36px; height:36px; padding:0; flex:none; border-radius:50%; border:1px solid var(--gold-line);
+  color:var(--gold); background:#1b1017; font:600 13px/1 var(--sans); cursor:pointer;
+}
+.motion-toggle:hover { background:var(--wine); }
+@media(max-width:360px) {
+  .hero-footer { letter-spacing:.08em; }
+  .hero-footer a span { margin-left:2px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .motion-on .hero-art.in-view .halo-mid { animation:star-wheel 100s linear infinite; }
+  @keyframes star-wheel { to { transform:translate(-50%,-50%) rotate(360deg); } }
+  .motion-on .project-visual { perspective:950px; }
+  .motion-on .project-visual.in-view :is(.terminal-window,.rag-center,.collab-ui) {
+    animation:float-panel 8s ease-in-out infinite;
+  }
+  @keyframes float-panel {
+    0%,100% { translate:0 4px; rotate:1 1 0 -4deg; }
+    50% { translate:0 -5px; rotate:1 1 0 5deg; }
+  }
+  .motion-on .in-view .chart-bars i { transform-origin:bottom; animation:chart-rise 1.25s ease-out both; }
+  .motion-on .in-view .chart-bars i:nth-child(even) { animation-delay:.16s; }
+  @keyframes chart-rise { from { transform:scaleY(.08); } }
+  .motion-on .in-view .collab-floating { animation:badge-drift 5s ease-in-out infinite alternate; }
+  @keyframes badge-drift { to { transform:translateY(-9px); } }
+  .motion-on :is(.stat,.skill-group,.research-item,.leadership-card).in-view {
+    animation:settle .7s cubic-bezier(.22,.7,.25,1) backwards;
+  }
+  @keyframes settle {
+    from { transform:perspective(950px) translateY(12px) rotateX(-6deg); opacity:.72; }
+    to { transform:perspective(950px) translateY(0) rotateX(0); opacity:1; }
+  }
+  .motion-on .contact-section { overflow:hidden; perspective:1150px; }
+  .motion-on .contact-section.in-view::before,.motion-on .contact-section.in-view::after {
+    content:""; position:absolute; inset:0; margin:auto; width:min(96vw,1060px); height:min(85vw,580px);
+    border:1px solid rgba(230,183,116,.19); border-radius:50%; pointer-events:none;
+    animation:contact-orbit 23s ease-in-out infinite alternate;
+  }
+  .motion-on .contact-section.in-view::after { animation-delay:-12s; animation-direction:alternate-reverse; opacity:.58; }
+  @keyframes contact-orbit {
+    from { transform:translateZ(-90px) rotateZ(-14deg) rotateX(38deg); }
+    to { transform:translateZ(-130px) rotateZ(14deg) rotateX(57deg); }
+  }
+  .motion-on .contact-inner { position:relative; z-index:1; }
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .motion-on :is(.experience-card,.education-card,.project-card,a.cert-card) {
+    transition:transform .32s ease-out, border-color .25s, box-shadow .3s;
+  }
+  .motion-on :is(.experience-card,.education-card,.project-card,a.cert-card):hover {
+    transform:perspective(1200px) translateY(-3px) rotateX(var(--pitch,0deg)) rotateY(var(--yaw,0deg));
+    box-shadow:0 15px 35px #09050955;
+  }
+}
