@@ -17,6 +17,36 @@
   <link rel="stylesheet" href="css/styles.css?v=pendant1" />
   <script src="js/main.js?v=pendant1" defer></script>
   <script src="js/pendant.js?v=1" defer></script>
+<style>
+#projects .project-card{position:relative;cursor:pointer;transition:background-color .35s ease-out,border-color .35s ease-out}
+#projects .project-card:hover{border-color:var(--gold-line);box-shadow:none}
+#projects .case-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#projects .case-trigger::after{content:"";position:absolute;inset:0}
+#projects .case-trigger:focus-visible{outline-offset:6px}
+#projects .case-label{font:600 11px var(--sans);letter-spacing:.12em;color:var(--gold);margin:18px 0 0}
+#project-case{position:fixed;inset:0 0 0 auto;margin:0;width:min(100%,620px);max-width:100%;height:100%;max-height:100%;padding:clamp(24px,5vw,48px);border:0;border-left:1px solid var(--border);background:#181014;color:var(--text);overflow:auto;overscroll-behavior:contain}
+#project-case::backdrop{background:#09060999}
+#project-case[open]{animation:case-enter .38s ease-out both}
+#project-case[open]::backdrop{animation:case-dim .38s ease-out both}
+#project-case.case-closing{animation:case-exit .35s ease-out both}
+#project-case.case-closing::backdrop{animation:case-undim .35s ease-out both}
+@keyframes case-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes case-exit{to{transform:translateX(100%)}}
+@keyframes case-dim{from{opacity:0}to{opacity:1}}
+@keyframes case-undim{to{opacity:0}}
+.case-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.case-close{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--border);background:transparent;color:var(--gold);cursor:pointer}
+#case-title{font:400 clamp(38px,6vw,56px)/1.15 var(--serif);color:var(--cream);margin:24px 0}
+.case-part{border-top:1px solid var(--border);padding:20px 0}
+.case-part h3{font:400 24px var(--serif);color:var(--gold);margin:0 0 10px}
+.case-part p{margin:0;color:var(--text);line-height:1.8}
+.case-flow{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:20px}
+.case-flow li{position:relative;border:1px solid var(--border);padding:12px;text-align:center;font-size:14px}
+.case-flow li+li::before{content:"";position:absolute;top:-17px;left:50%;width:7px;height:7px;border-right:1px solid var(--gold);border-bottom:1px solid var(--gold);transform:translateX(-50%) rotate(45deg)}
+.case-repo{display:inline-flex;align-items:center;gap:12px;padding:12px 20px;border:1px solid var(--gold-line);color:var(--gold);margin-top:16px;transition:background .35s ease-out}
+.case-repo:hover{background:#302029}
+@media(prefers-reduced-motion:reduce){#project-case,#project-case::backdrop{animation:none!important}}
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -149,5 +179,18 @@
     </main>
     <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="#top">n<span>.</span></a><p>© <span id="year">2026</span> Nitya Singh. Crafted with intention.</p><a href="#top">BACK TO TOP <svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" width="0.85em" height="0.85em" style="display:inline-block;vertical-align:-0.04em;flex-shrink:0;color:#edc67e" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M8 14V2 M3 7l5-5 5 5"/></svg></a></div></footer>
   </div>
+<dialog id="project-case" aria-labelledby="case-title"><div class="case-top"><span class="small-label">SELECTED WORK / CASE STUDY</span><button class="case-close" type="button" aria-label="Close case study"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><h2 id="case-title"></h2><div id="case-content"></div><a class="case-repo" target="_blank" rel="noopener noreferrer">GitHub Repo <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M3 13 13 3 M5 3h8v8"/></svg></a></dialog>
+<script>
+(()=>{const dialog=document.getElementById('project-case');if(!dialog||typeof dialog.showModal!=='function')return;
+const studies=[["ManthanAI","Working with datasets often requires writing analysis code before a question can be answered.","A natural-language analytics agent uses Python, LangChain and the OpenAI API, with Pandas for analysis and Matplotlib for charts.","Users can ask questions in plain English and receive analysis and visualizations.",["Natural-language question","LangChain / LLM agent","Python & Pandas analysis","Matplotlib visualization"]],["SahayakAI","Finding relevant information in corporate policy documents can require searching through lengthy material.","Semantic retrieval with ChromaDB and SentenceTransformers is followed by cross-encoder reranking and LLM answer generation, with caching for repeat queries.","Users can search policies conversationally and receive answers informed by relevant passages.",["Query","ChromaDB semantic retrieval","Cross-encoder reranking","LLM answer / query cache"]],["CollabLearn","Learning coordination can involve separate tools for finding instructors, scheduling and communication.","A React interface connects to an Express backend and MongoDB, with JWT authentication and Socket.IO for real-time communication.","Learners can discover instructors, book sessions, chat and share documents in one platform.",["React interface","Express API / JWT authentication","MongoDB persistence","Socket.IO real-time communication"]]];
+let opener,closing=false,previousOverflow='';
+const close=()=>{if(closing||!dialog.open)return;closing=true;dialog.classList.add('case-closing');setTimeout(()=>dialog.close(),matchMedia('(prefers-reduced-motion: reduce)').matches?0:350)};
+dialog.querySelector('.case-close').addEventListener('click',close);
+dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()});
+dialog.addEventListener('close',()=>{closing=false;dialog.classList.remove('case-closing');document.body.style.overflow=previousOverflow;opener?.focus({preventScroll:true})});
+document.querySelectorAll('#projects .project-card').forEach((card,i)=>{const link=card.querySelector('h3 a'),study=studies[i];if(!link||!study)return;const href=link.href;const button=document.createElement('button');button.type='button';button.className='case-trigger';button.setAttribute('aria-haspopup','dialog');button.innerHTML=link.innerHTML;link.replaceWith(button);const label=document.createElement('div');label.className='case-label';label.textContent='VIEW CASE STUDY';card.append(label);button.addEventListener('click',()=>{opener=button;document.getElementById('case-title').textContent=study[0];document.getElementById('case-content').innerHTML=['Problem','Approach','Outcome'].map((title,j)=>'<section class="case-part"><h3>'+title+'</h3><p>'+study[j+1]+'</p></section>').join('')+'<section class="case-part"><h3>Architecture overview</h3><ol class="case-flow">'+study[4].map(x=>'<li>'+x+'</li>').join('')+'</ol></section>';dialog.querySelector('.case-repo').href=href;previousOverflow=document.body.style.overflow;dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';dialog.querySelector('.case-close').focus()})});
+})();
+</script>
 </body>
 </html>
