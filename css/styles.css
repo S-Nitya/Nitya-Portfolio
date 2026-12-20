@@ -162,3 +162,11 @@ a:focus-visible, button:focus-visible { outline-color: var(--gold); }
   .hero-art { width:min(100%,440px); margin:8px auto; }
   .hero { background:radial-gradient(ellipse at 50% 74%,#310f1c88,transparent 50%),#100a0e; }
 }
+
+/* Justified prose in About Me only. */
+#about .section-lead,
+#about .section-body {
+  text-align: justify;
+  text-align-last: start;
+  hyphens: auto;
+}
