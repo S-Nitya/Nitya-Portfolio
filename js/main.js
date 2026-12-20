@@ -159,7 +159,7 @@ if (year) year.textContent = String(new Date().getFullYear());
     }
   });
   observer.observe(art);
-  document.querySelectorAll('.project-visual,.contact-section,.skill-group,.stat,.research-item,.leadership-card').forEach(el=>observer.observe(el));
+  document.querySelectorAll('.contact-section,.skill-group,.stat,.research-item,.leadership-card').forEach(el=>observer.observe(el));
   const hero=art.closest('.hero');
   hero.addEventListener('pointermove',e=>{
     if(!running || !fine.matches) return;
